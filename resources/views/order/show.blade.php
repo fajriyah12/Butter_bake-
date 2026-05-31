@@ -35,7 +35,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             $heroIcon  = '<i class="fa-solid fa-bread-slice"></i>';
         break;
 
-        case 'ready_to_pickup':
+        case 'ready':
             $heroTitle = 'Ready To Pickup';
             $heroText  = 'Your order is ready and waiting for pickup.';
             $heroIcon  = '<i class="fa-solid fa-check"></i>';
@@ -115,7 +115,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                             $statusClass = 'status-processing';
                         break;
 
-                        case 'ready_to_pickup':
+                        case 'ready':
                             $statusTitle = 'Ready To Pickup';
                             $statusText  = 'Your order is packed and ready for pickup.';
                             $statusClass = 'status-ready';
@@ -157,7 +157,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
                                 <i class="fa-solid fa-bread-slice"></i>
 
-                            @elseif($status == 'ready_to_pickup')
+                            @elseif($status == 'ready')
 
                                 <i class="fa-solid fa-check"></i>
 
@@ -181,6 +181,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
                     </div>
 
+                    @if($status != 'ready')
                     <div class="status-time">
 
                         @if($status == 'completed')
@@ -203,16 +204,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                                 Cancelled
                             </div>
 
-                        @elseif($status == 'ready_to_pickup')
-
-                            <div class="status-time-number ready-icon">
-                                <i class="fa-solid fa-check"></i>
-                            </div>
-
-                            <div class="status-time-label ready-text">
-                                Ready
-                            </div>
-
+ 
                         @elseif($status == 'processing')
 
                             <div class="status-time-number">
@@ -236,6 +228,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                         @endif
 
                     </div>
+                    @endif
 
                 </div>
 
@@ -354,6 +347,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
                 <a href="{{ route('home') }}"
                    class="btn-primary">
                     Continue Shopping
+                </a>
+                <a href="{{ route('order.myorders') }}"
+                    class="btn-primary myorder-btn">
+                    My Orders
                 </a>
 
                 {{-- PICKUP DETAILS --}}

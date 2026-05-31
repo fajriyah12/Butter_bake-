@@ -209,11 +209,6 @@
                             onchange="this.form.submit()"
                             class="payment-status-select">
 
-                            <option value="unpaid"
-                                {{ $order->payment_status == 'unpaid' ? 'selected' : '' }}>
-                                UNPAID
-                            </option>
-
                             <option value="pending"
                                 {{ $order->payment_status == 'pending' ? 'selected' : '' }}>
                                 PENDING
@@ -224,9 +219,9 @@
                                 PAID
                             </option>
 
-                            <option value="refunded"
-                                {{ $order->payment_status == 'refunded' ? 'selected' : '' }}>
-                                REFUNDED
+                            <option value="failed"
+                                {{ $order->payment_status == 'failed' ? 'selected' : '' }}>
+                                FAILED
                             </option>
 
                         </select>

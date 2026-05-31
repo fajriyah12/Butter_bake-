@@ -1909,7 +1909,7 @@ textarea.form-control{height:100px;padding-top:12px;resize:none;}
 }
 
 /* READY */
-.bb-hero-icon.ready_to_pickup{
+.bb-hero-icon.ready{
     background: #e8f7ee;
     border: 2px solid #b8ddc6;
     color: #2d7a46;
@@ -2350,4 +2350,24 @@ textarea.form-control{height:100px;padding-top:12px;resize:none;}
     font-weight:600;
     text-decoration:none;
     font-size:13px;
+}
+
+.btn-secondary{
+    display:block;
+    width:100%;
+    margin-top:12px;
+    padding:16px;
+    text-align:center;
+    border-radius:16px;
+    text-decoration:none;
+    font-weight:600;
+    border:1px solid #a8652a;
+    color:#a8652a;
+    background:#fff;
+    transition:.3s;
+}
+
+.btn-secondary:hover{
+    background:#a8652a;
+    color:#fff;
 }
